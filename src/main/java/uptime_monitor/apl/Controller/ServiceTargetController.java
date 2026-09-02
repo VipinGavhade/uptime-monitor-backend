@@ -109,7 +109,8 @@ public class ServiceTargetController {
 
         for(CheckResult res : result)
         {
-                 String name = res.getServiceTarget().getName();
+             if(res.getServiceTarget() == null || res.getServiceTarget().getName() == null) continue;
+             String name = res.getServiceTarget().getName();
                  if(!grouped.containsKey(name)){
                      grouped.put(name,new ArrayList<>());
                  }
@@ -119,10 +120,15 @@ public class ServiceTargetController {
         {
          String serviceName = entry.getKey();
          List<CheckResult> checkForTheService = entry.getValue();
+         if(checkForTheService == null || checkForTheService.isEmpty())
+         {
+             upTimeList.add(new UptimeDto(serviceName,0.0));
+             continue;
+         }
          int upcount = 0;
              for(CheckResult cr : checkForTheService )
              {
-                  if(cr.getStatus().equals("UP"))
+                  if(cr.getStatus() != null && cr.getStatus().equalsIgnoreCase("UP"))
                   {
                       upcount++;
                   }
