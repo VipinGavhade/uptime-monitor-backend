@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
+
 import org.springframework.web.servlet.HandlerAdapter;
 import uptime_monitor.apl.Entity.CheckResult;
 import uptime_monitor.apl.Entity.ServiceTarget;
@@ -24,7 +25,13 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(
+        origins = {
+                "http://localhost:5173",
+                "https://uptime-monitor-frontend-rho.vercel.app"
+        },
+        allowCredentials = "true"
+)
 public class ServiceTargetController {
 
     @Autowired
