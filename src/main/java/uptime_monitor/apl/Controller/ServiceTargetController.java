@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
-
 import org.springframework.web.servlet.HandlerAdapter;
 import uptime_monitor.apl.Entity.CheckResult;
 import uptime_monitor.apl.Entity.ServiceTarget;
@@ -25,13 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(
-        origins = {
-                "http://localhost:5173",
-                "https://uptime-monitor-frontend-rho.vercel.app"
-        },
-        allowCredentials = "true"
-)
+@CrossOrigin(origins = "https://uptime-monitor-frontend-rho.vercel.app")
 public class ServiceTargetController {
 
     @Autowired
@@ -109,8 +102,7 @@ public class ServiceTargetController {
 
         for(CheckResult res : result)
         {
-             if(res.getServiceTarget() == null || res.getServiceTarget().getName() == null) continue;
-             String name = res.getServiceTarget().getName();
+                 String name = res.getServiceTarget().getName();
                  if(!grouped.containsKey(name)){
                      grouped.put(name,new ArrayList<>());
                  }
@@ -120,15 +112,10 @@ public class ServiceTargetController {
         {
          String serviceName = entry.getKey();
          List<CheckResult> checkForTheService = entry.getValue();
-         if(checkForTheService == null || checkForTheService.isEmpty())
-         {
-             upTimeList.add(new UptimeDto(serviceName,0.0));
-             continue;
-         }
          int upcount = 0;
              for(CheckResult cr : checkForTheService )
              {
-                  if(cr.getStatus() != null && cr.getStatus().equalsIgnoreCase("UP"))
+                  if(cr.getStatus().equals("UP"))
                   {
                       upcount++;
                   }
