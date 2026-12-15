@@ -2,10 +2,7 @@ package uptime_monitor.apl.Controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
 import org.springframework.web.servlet.HandlerAdapter;
@@ -24,7 +21,10 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(origins = "https://uptime-monitor-frontend-rho.vercel.app")
+@CrossOrigin(origins = {
+        "https://uptime-monitor-frontend-rho.vercel.app",
+        "http://localhost:5173"
+})
 public class ServiceTargetController {
 
     @Autowired
@@ -127,6 +127,22 @@ public class ServiceTargetController {
         }
         return upTimeList;
 
+
+    }
+
+
+    @DeleteMapping("/services/{id}")
+    public String deleteService(@PathVariable Integer id) {
+
+        List<CheckResult> results =
+                resultRepo.findByServiceTarget_Id(id);
+
+        resultRepo.deleteAll(results);
+
+        repository.deleteById(id);
+
+        return "Service" +
+                "deleted successfully";
     }
 
 
